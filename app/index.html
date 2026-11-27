@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarful — The Envelope Budget for Your Household</title>
+<meta name="description" content="Jarful plans a household month with envelopes: income in, every dollar given a job, bills on a calendar, savings goals with progress, and calculators that work.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#/dashboard" aria-label="Jarful home">
+      <span class="brand-jars" aria-hidden="true"><span class="jar j1"></span><span class="jar j2"></span><span class="jar j3"></span></span>
+      <span class="brand-text"><strong>Jarful</strong><em>envelope budget</em></span>
+    </a>
+    <nav class="sidenav" aria-label="Sections">
+      <a href="#/dashboard" data-nav="dashboard"><span class="nav-dot" aria-hidden="true"></span>Dashboard</a>
+      <a href="#/envelopes" data-nav="envelopes"><span class="nav-dot" aria-hidden="true"></span>Envelopes</a>
+      <a href="#/bills" data-nav="bills"><span class="nav-dot" aria-hidden="true"></span>Bill calendar</a>
+      <a href="#/goals" data-nav="goals"><span class="nav-dot" aria-hidden="true"></span>Savings goals</a>
+      <a href="#/calculators" data-nav="calculators"><span class="nav-dot" aria-hidden="true"></span>Calculators</a>
+      <a href="#/transactions" data-nav="transactions"><span class="nav-dot" aria-hidden="true"></span>Transactions</a>
+    </nav>
+    <div class="side-card">
+      <p class="side-card-label">Left to give a job</p>
+      <p class="side-card-amount" id="sideUnassigned">$0</p>
+      <p class="side-card-note">of <span id="sideIncome">$0</span> take-home pay this month</p>
+      <a class="side-card-link" href="#/envelopes">Fill the envelopes &rarr;</a>
+    </div>
+    <p class="side-foot">The Alvarez household &middot; Austin, Texas<br>November 2026 &middot; all figures in US dollars</p>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="month-switch">
+        <button type="button" id="prevMonth" aria-label="Previous month">&larr;</button>
+        <strong id="monthLabel">November 2026</strong>
+        <button type="button" id="nextMonth" aria-label="Next month">&rarr;</button>
+      </div>
+      <p class="topbar-note">Every dollar has a job before the month begins.</p>
+      <button type="button" class="add-btn" id="addTxBtn">+ Add spending</button>
+    </header>
+
+    <main id="view" aria-live="polite"></main>
+
+    <footer class="footer">
+      <p><strong>Jarful</strong> is an envelope budget kept on one page. Your entries live only in this browser, on this device, and never leave it.</p>
+      <p class="footer-note">Made for households that want to see where every dollar goes &middot; Jarful keeps no account and asks for no sign-in.</p>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="txModal" hidden>
+  <form class="modal" id="txForm">
+    <h2>Add spending</h2>
+    <p class="modal-sub">It lands in the envelope you pick and updates every total at once.</p>
+    <label>What was it?
+      <input type="text" id="txNote" required maxlength="60" placeholder="e.g. Weekly shop at H-E-B">
+    </label>
+    <label>Amount (USD)
+      <input type="number" id="txAmount" required min="0.01" step="0.01" placeholder="42.50">
+    </label>
+    <label>Envelope
+      <select id="txEnvelope"></select>
+    </label>
+    <label>Date
+      <input type="date" id="txDate" required>
+    </label>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" id="txCancel">Cancel</button>
+      <button type="submit" class="btn-solid">Add to envelope</button>
+    </div>
+    <p class="form-msg" id="txMsg" role="status"></p>
+  </form>
+</div>
+
+<script src="money.js"></script>
+<script src="data.js"></script>
+<script src="store.js"></script>
+<script src="charts.js"></script>
+<script src="calculators.js"></script>
+<script src="views.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
